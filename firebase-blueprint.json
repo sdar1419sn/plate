@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "order": {
+      "title": "Order",
+      "description": "A customer order for biryani",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "description": "Name of the customer" },
+        "customerEmail": { "type": "string", "format": "email" },
+        "items": { 
+          "type": "array",
+          "description": "List of ordered items"
+        },
+        "total": { "type": "number", "description": "Total amount in INR" },
+        "status": { 
+          "type": "string", 
+          "enum": ["pending", "preparing", "out-for-delivery", "delivered", "cancelled"] 
+        },
+        "address": { "type": "string", "description": "Delivery address" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "items", "total", "status", "address", "createdAt", "updatedAt"]
+    },
+    "admin": {
+      "title": "Admin",
+      "description": "User with administrative privileges",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "uid": { "type": "string" }
+      },
+      "required": ["email", "uid"]
+    },
+    "feedback": {
+      "title": "Feedback",
+      "description": "Customer feedback and ratings",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "rating": { "type": "number", "minimum": 1, "maximum": 5 },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "rating", "comment", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": "order",
+      "description": "Global collection of orders"
+    },
+    "/admins/{adminId}": {
+      "schema": "admin",
+      "description": "Restricted collection for admin users"
+    },
+    "/feedback/{feedbackId}": {
+      "schema": "feedback",
+      "description": "Collection of customer feedback"
+    }
+  }
+}
